@@ -55,21 +55,22 @@ public class MarchWeekOne {
      Output: ""
      Explanation: There is no common prefix among the input strings.
      */
-    public static  String longestCommonPrefix(String[] strs) {
-        String result ="";
-        if(strs.length <=1){
-            return "";
-        }
-            for(int i=0; i<strs.length; i++){
-                char el = strs[0].charAt(i);
+    public static String longestCommonPrefix(String[] strs) {
+        if (strs.length == 0) return "";
 
-                for(int j=1; j<strs.length; j++){
-                    if(i>=strs[j].length() || strs[j].charAt(i) != el){
-                        return result;
-                    }
+        String result = "";
+
+        for (int i = 0; i < strs[0].length(); i++) {
+            char c = strs[0].charAt(i);
+
+            for (int j = 1; j < strs.length; j++) {
+                if (i >= strs[j].length() || strs[j].charAt(i) != c) {
+                    return result;
                 }
-                result += el;
-          }
+            }
+
+            result += c;
+        }
 
         return result;
     }
